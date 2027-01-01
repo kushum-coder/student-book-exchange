@@ -1,11 +1,15 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('home');
 })->name('home');
+
+// Books: anyone can browse
+Route::resource('books', BookController::class)->only(['index', 'show']);
 
 // Only for people who are NOT logged in
 Route::middleware('guest')->group(function () {

@@ -7,7 +7,7 @@
     <h1>Swap books, not money.</h1>
     <p>Buy, sell and exchange second-hand books with students at your college.</p>
     <div class="hero-buttons">
-        <a href="#" class="btn">Browse Books</a>
+        <a href="{{ route('books.index') }}" class="btn">Browse Books</a>
         <a href="#" class="btn btn-outline">Sell a Book</a>
     </div>
 </section>

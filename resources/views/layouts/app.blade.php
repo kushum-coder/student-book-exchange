@@ -15,7 +15,7 @@
 
             <nav class="nav-links" id="nav-links">
                 <a href="{{ route('home') }}">Home</a>
-                <a href="#">Browse</a>
+                <a href="{{ route('books.index') }}">Browse</a>
 
                 @auth
                     <a href="#">Sell a Book</a>
