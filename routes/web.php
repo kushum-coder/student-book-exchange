@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,9 +19,16 @@ Route::middleware('guest')->group(function () {
 });
 
 // Only for people who ARE logged in
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/my-books', [BookController::class, 'mine'])->name('books.mine');
+    Route::resource('books', BookController::class)->except(['index', 'show']);
+});
+
+// Books: anyone can browse
+// (must come AFTER the routes above, so /books/create isn't mistaken for a book ID)
+Route::resource('books', BookController::class)->only(['index', 'show']);
 
 // Only for admins
 Route::middleware(['auth', 'can:admin'])
