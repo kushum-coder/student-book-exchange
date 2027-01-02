@@ -10,7 +10,7 @@
         @if ($book->image)
             <img src="{{ asset('storage/' . $book->image) }}" alt="Cover of {{ $book->title }}">
         @else
-            <span>{{ strtoupper(substr($book->title, 0, 1)) }}</span>
+            <span aria-hidden="true">{{ strtoupper(substr($book->title, 0, 1)) }}</span>
         @endif
     </div>
 
@@ -38,6 +38,10 @@
                 </tr>
             @endif
             <tr>
+                <th>Status</th>
+                <td>{{ ucfirst($book->status) }}</td>
+            </tr>
+            <tr>
                 <th>Listed by</th>
                 <td>{{ $book->user->name }}</td>
             </tr>
@@ -51,6 +55,19 @@
             <h3>Description</h3>
             <p class="detail-description">{{ $book->description }}</p>
         @endif
+
+        @can('update', $book)
+            <div class="book-actions">
+                <a href="{{ route('books.edit', $book) }}" class="btn">Edit</a>
+
+                <form method="POST" action="{{ route('books.destroy', $book) }}"
+                      onsubmit="return confirm('Delete this listing? This cannot be undone.');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        @endcan
     </div>
 </div>
 @endsection
